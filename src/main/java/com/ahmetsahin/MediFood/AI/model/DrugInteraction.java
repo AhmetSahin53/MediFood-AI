@@ -1,5 +1,7 @@
 package com.ahmetsahin.MediFood.AI.model;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,9 +22,12 @@ public class DrugInteraction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "İlaç adı boş olamaz")
+    @Size(min = 2, max = 100, message = "İlaç adı 2-100 karakter arasında olmalıdır")
     @Column(nullable = false, unique = true) // İlaç ismi boş olamaz ve tekrar edemez
     private String drugName;
 
+    @NotBlank(message = "JSON yanıtı boş olamaz")
     @Column(columnDefinition = "TEXT", nullable = false) // ÇOK ÖNEMLİ: Uzun JSON verisi için
     private String jsonResponse;
 
